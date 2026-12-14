@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>登录 | {{ school_name }}</title>
+    <style>
+        /* 统一标准 *表示当前页面的所有标签 */
+        * {
+            /* 外边距 */
+            margin: 0px;
+            /* 内边距 */
+            padding: 0px;
+        }
+
+        .top {
+            width: 1200px;
+            height: 150px;
+
+            /* 边框 border: 粗细 颜色 风格（直线solid|虚线dotted） */
+            /* border: 1px black solid; */
+
+            /* 设置DIV在BODY里面居中 */
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .banner {
+            width: 100%;
+            height: 100px;
+            /* background-color: aquamarine; */
+
+            border-bottom: 3px green solid;
+        }
+
+        .logo {
+            width: 30%;
+            height: 100px;
+            /* background-color: azure; */
+
+            /* 设置文本水平和垂直居中 */
+            text-align: center;
+            /* 垂直居中 */
+            line-height: 100px;
+
+            /* 设置向左浮动 */
+            float: left;
+        }
+
+        .logo img {
+            width: 80%;
+            height: auto;
+            vertical-align: middle;
+        }
+
+        .school_text {
+            width: 70%;
+            height: 100px;
+            /* background-color: blue; */
+
+            /* 设置向左浮动 */
+            float: left;
+
+            /* 设置文本水平和垂直居中 */
+            text-align: center;
+            /* 垂直居中 */
+            line-height: 100px;
+
+
+            /* 设置文本样式 */
+            font-size: 40px;
+            /* 字间距 */
+            letter-spacing: 10px;
+        }
+
+        .menu div {
+            width: 10%;
+            height: 50px;
+
+            /* 设置文本水平和垂直居中 */
+            text-align: center;
+            /* 垂直居中 */
+            line-height: 50px;
+
+            /* 设置浮动 */
+            float: left;
+            background-color: rgb(28, 227, 65);
+
+            /* 设置相对位置，限制下拉条的宽度 */
+            position: relative;
+        }
+
+        a {
+            color: black;
+            text-decoration: none;
+        }
+
+        /* 
+        伪类 :child 子元素伪类
+        它能将在同一容器中的相同标签分一组，作为上级的子标签
+        nth-chlid()
+        */
+
+        .menu div:nth-child(2n) {
+            background-color: #ccc;
+        }
+
+        .menu div:nth-child(2n+1) {
+            background-color: #eee;
+        }
+
+        /* 美化表单 */
+
+        .search {
+            width: 1200px;
+            height: 150px;
+
+            /* 边框 border: 粗细 颜色 风格（直线solid|虚线dotted） */
+            /* border: 1px black solid; */
+
+            /* 设置DIV在BODY里面居中 */
+            margin-left: auto;
+            margin-right: auto;
+
+            text-align: center;
+        }
+
+        .search_table,.user_login {
+            width: 100%;
+            height: 50px;
+            background-color: rgb(194, 233, 208);
+
+            margin-left: auto;
+            margin-right: auto;
+
+            padding-top: 20px;
+        }
+
+        .user_login{
+            height: 200px;
+            background-color: #eee;
+        }
+
+        .user_login div{
+            width: 100%;
+            height: 40px;
+            line-height: 40px;
+        }
+        .user_login label{
+            display: inline-block;
+            width: 100px;
+        }
+
+        .user_login [name='username'],.user_login [name='pwd'],.search_table [name="name"]{
+            height: 20px;
+            border: 0px;
+            background-color: transparent;
+            border-bottom: 1px black solid;
+            margin-right: 10px;
+        }
+
+        .search_table [name="name"]{
+            width: 300px;
+        }
+
+        .user_login [type="submit"] , .search_table [type="submit"] {
+            width: 100px;
+            height: 30px;
+            border-radius: 50px;
+            font-size: 16px;
+            background-color: darkgreen;
+            color: aliceblue;
+        }
+        
+        /* 实现下拉导航 */
+        .xiala{
+            width: 100% !important;
+
+            /* 
+            设置下拉条悬浮
+            position：设置标签在页面位置
+            属性值：
+            1、static 默认值
+            2、relative 相对位置，它能限制子标签的absolute属性，
+            3、absolute 浮动位置，长度不受父级限制，受body限制
+            */
+            position: absolute;
+
+            /* 设置标签隐藏 */
+            display: none;
+        }
+        .xiala div{
+            float: none;
+            width: 100%;
+        }
+
+        /* 设置当父级标签被鼠标悬停时，显示下拉条 */
+        .menu div:hover .xiala{
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="top">
+        <div class="banner">
+            <div class="logo">
+                <!-- 插入一张图片 -->
+                <img src="images/logo2.png" alt="">
+            </div>
+            <div class="school_text">共铸2026辉煌</div>
+        </div>
+        <div class="menu">
+            <div><a href="/">首页</a></div>
+            <div><a href="/about">学生列表</a></div>
+        </div>
+    </div>
+    <main class="search">
+        <div class="user_login">
+            <form action="{{ url_for('post_user') }}" method="post">
+                <input type="hidden" name="csrf" value="{{ csrf }}">
+                <div><label for="username">账号</label><input id="username" name="username" autocomplete="username" maxlength="64" required></div>
+                <div><label for="pwd">密码</label><input id="pwd" type="password" name="pwd" autocomplete="current-password" maxlength="256" required></div>
+                {% if error %}<div role="alert">{{ error }}</div>{% endif %}
+                <div><input type="submit" value="登录"></div>
+            </form>
+        </div>
+    </main>
+</body>
+</html>

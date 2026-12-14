@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebSocket Echo Client</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+        .message-area {
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 10px;
+            height: 300px;
+            overflow-y: auto;
+            margin-bottom: 20px;
+            background-color: #f9f9f9;
+        }
+        .input-area {
+            display: flex;
+            gap: 10px;
+        }
+        input[type="text"] {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        .message {
+            margin-bottom: 10px;
+            padding: 8px;
+            border-radius: 4px;
+        }
+        .sent {
+            background-color: #e3f2fd;
+            text-align: right;
+        }
+        .received {
+            background-color: #e8f5e8;
+        }
+        .status {
+            text-align: center;
+            margin-bottom: 20px;
+            padding: 10px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+        .status.connected {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        .status.disconnected {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>WebSocket Echo Client</h1>
+        <div class="status" id="status">Disconnected</div>
+        <div class="message-area" id="message-area"></div>
+        <div class="input-area">
+            <input type="text" id="message-input" placeholder="Enter message..." onkeypress="handleKeyPress(event)">
+            <button onclick="sendMessage()">Send</button>
+        </div>
+    </div>
+
+    <script>
+        let ws;
+        const statusDiv = document.getElementById('status');
+        const messageArea = document.getElementById('message-area');
+        const messageInput = document.getElementById('message-input');
+
+        // 连接到WebSocket服务器
+        function connect() {
+            try {
+                ws = new WebSocket('ws://127.0.0.1:8888');
+
+                ws.onopen = function() {
+                    statusDiv.textContent = 'Connected';
+                    statusDiv.className = 'status connected';
+                    addMessage('System', 'Connected to server');
+                };
+
+                ws.onmessage = function(event) {
+                    addMessage('Server', event.data);
+                };
+
+                ws.onerror = function() {
+                    statusDiv.textContent = 'Error';
+                    statusDiv.className = 'status disconnected';
+                    addMessage('System', 'Connection error');
+                };
+
+                ws.onclose = function() {
+                    statusDiv.textContent = 'Disconnected';
+                    statusDiv.className = 'status disconnected';
+                    addMessage('System', 'Disconnected from server');
+                };
+            } catch (error) {
+                addMessage('System', 'Connection failed: ' + error.message);
+            }
+        }
+
+        // 发送消息
+        function sendMessage() {
+            const message = messageInput.value.trim();
+            if (message && ws && ws.readyState === WebSocket.OPEN) {
+                ws.send(message);
+                addMessage('You', message);
+                messageInput.value = '';
+            }
+        }
+
+        // 处理回车键
+        function handleKeyPress(event) {
+            if (event.key === 'Enter') {
+                sendMessage();
+            }
+        }
+
+        // 添加消息到消息区域
+        function addMessage(sender, content) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'message ' + (sender === '你' ? 'sent' : 'received');
+            messageDiv.textContent = `${sender}：${content}`;
+            messageArea.appendChild(messageDiv);
+            messageArea.scrollTop = messageArea.scrollHeight;
+        }
+
+        // 页面加载时连接
+        window.onload = function() {
+            connect();
+        };
+    </script>
+</body>
+</html>
+

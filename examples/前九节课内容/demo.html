@@ -1,0 +1,67 @@
+<!--
+网页是由：HTML，CSS，JAVASCRIPT三种基础语言
+HTML是母语，它是通<标签>的堆叠构建的网页结构布局
+CSS是脚本语言：是用来美化HTML语言,可以强制为标签添加任何属
+JAVASCRIPT语言：是来实现网页交互功能。
+-->
+<!DOCTYPE html>
+<html lang="en">
+
+
+<head>
+    <meta charset="UTF-8">
+    <!-- 让网页适配不同设备的宽度 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>这是我的第一个网页</title>
+    <!-- 
+    CSS样式表：
+     选择器{
+        属性:值;
+        属性:值;
+     }
+    -->
+    <style>
+        /* 选择器的关系 */
+        /* 父子关系 用空格隔开 */
+        body div{
+            height: 100px;
+            width: 100px;
+            background-color: red;
+            border: 1px solid black;
+        }
+
+        /* 分级关系，并列关系 用逗号 */
+        .aaa,.bbb{
+            background-color: red;
+        }
+    </style>
+</head>
+
+<!-- 
+网页标签主要分两类：
+单标签
+双标签：有开始标签和结束标签
+
+标签属性：<标签 属性="值">内容</标签>
+
+四大公共属性：
+id：唯一标识符
+name: 给标签命名
+style：在标签身上写CSS代码
+class：类名，可以给多个标签添加样式
+
+DIV+CSS布局：
+-->
+
+<body>
+    <div >这是第一个div标签</div>
+    <div >这是第一个div标签</div>
+    <div class="aaa" >这是第一个div标签</div>
+    <div class="bbb" >这是第一个div标签</div>
+    <div >这是第一个div标签</div>
+</body>
+
+
+
+
+</html>

@@ -1,0 +1,80 @@
+# Python bytecode and cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+.python-version
+
+# IDE / editor settings
+.idea/
+.vscode/
+*.iml
+
+# Test, coverage and type-checker caches
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.nox/
+
+# Build / packaging
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Logs and runtime files
+*.log
+logs/
+*.pid
+*.sock
+*.rdb
+dump.rdb
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+secrets.*
+config.local.*
+*_local.py
+
+# Local database files
+*.sqlite
+*.sqlite3
+*.db
+
+# Windows / macOS clutter
+Thumbs.db
+.DS_Store
+Desktop.ini
+
+# Local archives and downloaded installers
+*.zip
+*.rar
+*.7z
+*.tar
+*.tar.gz
+*.exe
+*.dll
+*.pdb
+
+# Local deployments and PyCharm launch profiles
+.run/
+.local/
+nginx-*/
+Redis-x64-*/
+*.bak
+*.pem
+*.key
+
+# Local extracted source archive
+/campus-backend-source/
